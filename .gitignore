@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+release/
+*.log
+
+# local FFmpeg binaries are intentionally not committed.
+# They are large and can exceed GitHub single-file limits.
+bin/*.exe
+
+# local environment
+.env
+.env.*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

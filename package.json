@@ -1,0 +1,78 @@
+{
+  "name": "video-clip-batcher",
+  "version": "0.1.0",
+  "description": "批量视频转 1080p 并拼接成长视频的桌面工具",
+  "main": "dist/main/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npm-run-all build:main --parallel dev:vite dev:electron",
+    "dev:vite": "vite --host 127.0.0.1",
+    "dev:electron": "wait-on http://127.0.0.1:5173 && electron .",
+    "build": "npm-run-all clean build:main build:renderer",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "dist:win": "npm run build && electron-builder --win portable",
+    "test": "vitest run",
+    "test:integration": "vitest run tests/integration",
+    "prepare:ffmpeg": "node scripts/prepare-ffmpeg.mjs",
+    "clean": "rimraf dist release"
+  },
+  "keywords": [
+    "electron",
+    "ffmpeg",
+    "video"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "lucide-react": "^0.561.0",
+    "vite": "^7.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "npm-run-all": "^4.1.5",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "rimraf": "^6.1.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14",
+    "wait-on": "^9.0.3"
+  },
+  "build": {
+    "appId": "com.local.videoclipbatcher",
+    "productName": "Video Clip Batcher",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}
